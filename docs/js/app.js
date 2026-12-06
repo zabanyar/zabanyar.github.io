@@ -43,6 +43,8 @@ function useCourse(c) {
   if (c) { lsSet(PFX + ":ui", c.support); store.setPref("ui", c.support); }
   setLang(lang);
   document.documentElement.lang = lang;
+  // the pages mix the language being learned with the support language: browser auto-translation would turn the lessons into one language
+  document.documentElement.setAttribute("translate", "no");
   document.documentElement.dir = lang === "fa" ? "rtl" : "ltr";
   document.documentElement.style.setProperty("--accent", c ? c.color : "var(--brand)");
   document.documentElement.style.setProperty("--accent-ink", c ? "#fff" : "var(--brand-ink)");
@@ -316,7 +318,7 @@ async function viewLesson(cid, key, lid, fresh = false) {
   lessonHash = location.hash;
   runLesson(app, steps, {
     ctx: { course: cid, unit: key, lesson: lid },
-    target: c.target, grammars: un.grammar || [], save, resume,
+    target: c.target, grammars: un.grammar || [], save, resume, mode: lid === "test" ? "test" : "lesson",
     onDone: score => { const xp = 10 + Math.round(score * 10); store.finishLesson(lkey(cid, key, lid), score); store.addXp(xp); store.scheduleSync(300); return xp; },
     onExit: (what, missed) => {
       document.querySelectorAll(".feedback").forEach(e => e.remove());

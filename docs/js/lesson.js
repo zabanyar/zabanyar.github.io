@@ -96,8 +96,9 @@ function mixed(options, answer) {
 }
 function grammarEx(x, gi) {
   // cue: a sentence to rewrite or what someone says; task: the instruction; why: the rule, shown after a wrong answer
-  const prompt = { gap: x.t.trim() === "___" ? null : x.t, s: x.s, hint: x.hint, cue: x.cue, cpr: x.cpr, ca: x.ca };
-  const base = { label: x.task || t("q_fill"), prompt, why: x.why, gi, reveal: x.full, revealPr: x.pr, a: x.a };
+  // with a cue, `s` translates the answer (the rewritten sentence or the fitting reply): shown only after answering, never as a hint
+  const prompt = { gap: x.t.trim() === "___" ? null : x.t, s: x.cue ? null : x.s, hint: x.hint, cue: x.cue, cpr: x.cpr, ca: x.ca };
+  const base = { label: x.task || t("q_fill"), prompt, why: x.why, gi, reveal: x.full, revealPr: x.pr, revealS: x.cue ? x.s : null, a: x.a };
   if (x.type === "choice") return { type: "mc", ...base, ...mixed(x.options, x.answer) };
   if (x.type === "type") return { type: "type", ...base, answers: x.answer.map(ans => x.t.replace("___", ans)).concat(x.answer), main: x.answer[0], gapMode: true };
   return { type: "order", t: x.t, alts: x.alts, s: x.s, a: x.a, revealPr: x.pr, label: x.task || t("q_order"), why: x.why, gi };
@@ -165,8 +166,11 @@ export function buildLesson(course, unit, lid, target) {
   } else if (/^g\d+$/.test(lid)) {
     grammarBlock([+lid.slice(1) - 1]);
   } else if (lid === "test" && unit.kind === "grammar") {
-    // two exercises from every topic, mixed
-    S.push(...shuffle(G.flatMap((g, i) => sample(g.exercises || [], 2).map(x => grammarEx(x, i)))));
+    // two exercises from every topic, mixed: one of them a production item (rewrite / which reply fits) when the topic has one
+    S.push(...shuffle(G.flatMap((g, i) => {
+      const X = g.exercises || []; const prod = sample(X.filter(x => x.cue), 1);
+      return [...prod, ...sample(X.filter(x => !prod.includes(x)), 2 - prod.length)].map(x => grammarEx(x, i));
+    })));
   } else if (lid === "grammar" || lid === "grammar2") {
     const parts = grammarParts(G.length);
     grammarBlock(lid === "grammar" ? parts[0] : parts[1] || []);
@@ -179,14 +183,28 @@ export function buildLesson(course, unit, lid, target) {
     for (const s of sample((unit.sentences || []).filter(short), 2)) S.push(orderStep(s));
     for (const s of sample((unit.sentences || []).filter(x => x.t.split(/\s+/).length <= 4), 1)) S.push(dictationStep(s));
   } else if (lid === "test") {
-    const pool = [];
-    for (const w of sample(words, 4)) pool.push(mcFrom(w, words, picKey(w) ? sample(["pic", "word", "listen"], 1)[0] : "meaning", sid(w)));
-    for (const w of sample(words.filter(typeable), 2)) pool.push(typeWordStep(w, sid(w), words));
-    const GX = G.flatMap((g, i) => (g.exercises || []).map(x => [x, i]));
-    for (const [x, i] of sample(GX, 3)) pool.push(grammarEx(x, i));
+    // the unit test: every part of the unit (words, phrases, dialogue, each grammar point, sentences, reading),
+    // and nothing asked twice, so no question shows the answer to another one
+    const pool = []; const used = new Set();
+    const take = (list, n) => { const out = []; for (const x of shuffle(list)) { if (out.length >= n) break; if (!x?.t || used.has(x.t)) continue; used.add(x.t); out.push(x); } return out; };
+    // one exercise from each grammar point (picked first; their sentences are then not asked again elsewhere);
+    // one of them a production item when the unit has some
+    const gx = G.map((g, i) => (g.exercises || []).map(x => [x, i])).filter(a => a.length);
+    const prodAt = sample(gx.map((a, k) => a.some(([x]) => x.cue) ? k : -1).filter(k => k >= 0), 1)[0];
+    gx.forEach((a, k) => {
+      const pick = k === prodAt ? sample(a.filter(([x]) => x.cue), 1)[0] : sample(a.filter(([x]) => !x.cue), 1)[0] || sample(a, 1)[0];
+      pool.push(grammarEx(...pick)); for (const v of [pick[0].full, pick[0].cue]) if (v) used.add(v);
+    });
+    const typed = take(words.filter(typeable), 2);
+    const mcWords = words.filter(w => !typed.includes(w));     // words to be typed never appear as options
+    for (const w of take(mcWords, 3)) pool.push(mcFrom(w, mcWords, picKey(w) ? sample(["pic", "word", "listen"], 1)[0] : sample(["meaning", "reverse"], 1)[0], sid(w)));
+    for (const w of typed) pool.push(typeWordStep(w, sid(w), words));
+    const P = unit.phrases || [];
+    for (const p of take(P, 2)) pool.push(mcFrom(p, P, Math.random() < .5 ? "meaning" : "reverse"));
+    if (unit.dialogue?.lines?.length >= 4) for (const l of take(unit.dialogue.lines, 1)) pool.push(mcFrom(l, unit.dialogue.lines, "listenMeaning"));
     const sents = unit.sentences || [];
-    for (const s of sample(sents, 2)) pool.push(mcFrom(s, sents, "listenMeaning"));
-    for (const s of sample(sents.filter(short), 1)) pool.push(orderStep(s));
+    for (const s of take(sents, 1)) pool.push(mcFrom(s, sents, "listenMeaning"));
+    for (const s of take(sents.filter(short), 1)) pool.push(orderStep(s));
     if (unit.reading?.questions?.length) { const q = sample(unit.reading.questions, 1)[0]; pool.push({ type: "mc", label: t("q_read"), prompt: { t: q.q.t, s: q.q.s, a: q.q.a, autoplay: true, readingRef: unit.reading }, ...mixed(q.options, q.answer), reveal: q.options[q.answer] }); }
     S.push(...shuffle(pool));
   }
@@ -211,6 +229,7 @@ export function buildReview(course, units, ids) {
 
 // ---------- player ----------
 const GRADED = new Set(["mc", "match", "order", "type"]);
+const PASS_MARK = 0.6;   // same as PASS in app.js: a lesson or test counts as done from 60 %
 
 // what a report is about: the visible content of a step, as plain data
 function stepSummary(st) {
@@ -270,7 +289,7 @@ function grammarCard(g) {
 function openRule(g) { modal(close => [grammarCard(g), h("button", { class: "btn block", type: "button", onclick: close }, t("gotIt"))]); }
 
 // runLesson(root, steps, opts) — opts: target, onExit(what, extra), onDone(score), ctx (for reports), grammars (unit.grammar, for the 📘 rule button),
-// mode ("lesson" | "review" | "practice"), save (key under which an unfinished lesson is kept on this device), resume (a saved state)
+// mode ("lesson" | "test" | "review" | "practice"), save (key under which an unfinished lesson is kept on this device), resume (a saved state)
 export function runLesson(root, steps, { target, onExit, onDone, ctx = {}, grammars = [], mode = "lesson", save = null, resume = null }) {
   let i = 0; let correct = 0; let later = 0; let gradedTotal = steps.filter(s => GRADED.has(s.type)).length;
   let queue = steps.slice(); let retried = new Set(); const missed = [];
@@ -295,7 +314,8 @@ export function runLesson(root, steps, { target, onExit, onDone, ctx = {}, gramm
   window.__lessonGuard = () => !finished && i > 0 && document.body.contains(root.querySelector(".player"));
   const quit = async () => { if (i === 0 || finished || await ask(t("quit"), t("leave"), t("stay"))) { window.__lessonGuard = null; stop(); onExit(); } };
   const bar = h("div", { class: "progressbar", role: "progressbar", "aria-valuemin": 0, "aria-valuemax": 100 }, h("i", { style: { width: "0%" } }));
-  const ruleBtn = grammars.length ? h("button", { class: "iconbtn rulebtn", type: "button", title: t("rule"), "aria-label": t("rule"), hidden: true,
+  // in a test the rule is not shown before answering (after a wrong answer the feedback still links to it)
+  const ruleBtn = grammars.length && mode !== "test" ? h("button", { class: "iconbtn rulebtn", type: "button", title: t("rule"), "aria-label": t("rule"), hidden: true,
     onclick: () => { const g = currentRule(); if (g) openRule(g); } }, "📘") : null;
   const top = h("div", { class: "player-top" },
     h("button", { class: "iconbtn", type: "button", "aria-label": t("close"), onclick: quit }, "✕"),
@@ -325,17 +345,25 @@ export function runLesson(root, steps, { target, onExit, onDone, ctx = {}, gramm
     const xp = onDone ? onDone(score) : 0;
     const stars = score >= .9 ? 3 : score >= .7 ? 2 : score >= .6 ? 1 : 0;
     const miss = missed.filter(s => s.reveal);
+    const graded = mode === "lesson" || mode === "test";
+    const passed = !graded || score >= PASS_MARK;
     const buttons = mode === "review"
       ? [h("button", { class: "btn block", onclick: () => onExit("again") }, t("reviewMore")), h("button", { class: "btn ghost block", onclick: () => onExit() }, t("backToCourse"))]
       : mode === "practice"
       ? [h("button", { class: "btn block", onclick: () => onExit() }, t("backToUnit"))]
-      : [h("button", { class: "btn block", onclick: () => onExit("next") }, t("nextLesson")),
+      : passed ? [h("button", { class: "btn block", onclick: () => onExit("next") }, t("nextLesson")),
         miss.length ? h("button", { class: "btn secondary block", onclick: () => onExit("mistakes", missed) }, "🎯 " + t("practiseMistakes")) : null,
         h("button", { class: "btn secondary block", onclick: () => onExit("again") }, t("again")),
+        h("button", { class: "btn ghost block", onclick: () => onExit() }, t("backToUnit"))]
+      // below the pass mark: trying again comes first
+      : [h("button", { class: "btn block", onclick: () => onExit("again") }, t("again")),
+        miss.length ? h("button", { class: "btn secondary block", onclick: () => onExit("mistakes", missed) }, "🎯 " + t("practiseMistakes")) : null,
+        h("button", { class: "btn ghost block", onclick: () => onExit("next") }, t("nextLesson")),
         h("button", { class: "btn ghost block", onclick: () => onExit() }, t("backToUnit"))];
     stage.replaceChildren(h("div", { class: "result" },
       h("div", { class: "trophy" }, score >= .7 ? "🏆" : "💪"),
-      h("h2", { tabindex: "-1" }, t("lessonDone")),
+      h("h2", { tabindex: "-1" }, !passed ? t("notPassed") : mode === "test" ? t("testPassed") : t("lessonDone")),
+      graded && gradedTotal ? h("div", { class: passed ? "muted" : "why" }, tf("needPass", { p: num(Math.round(score * 100)) })) : null,
       h("div", { class: "stars", style: { fontSize: "2rem" }, "aria-label": stars + "/3" }, "★".repeat(stars) + "☆".repeat(3 - stars)),
       gradedTotal ? h("div", { class: "score" }, "✔ " + tf("firstTry", { a: num(correct), b: num(gradedTotal) })) : null,
       xp ? h("div", { class: "muted" }, "⭐ " + tf("xpEarned", { n: num(xp) })) : null,
