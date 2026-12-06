@@ -343,3 +343,8 @@ html.nopr .pr, html.nopr .wordrow .pr { display: none; }
 .wordrow > span:first-child:empty { width: 44px; }
 .fakb-row .wide { grid-column: auto; }
 .setrow.col { flex-direction: column; align-items: stretch; }
+
+/* speaking lesson (shadowing) */
+.sent.active { background: color-mix(in srgb, var(--accent) 12%, transparent); border-radius: 10px; }
+.sent.yourturn { outline: 3px dashed var(--accent); outline-offset: 2px; border-radius: 10px; }
+.card[hidden] { display: none; }
