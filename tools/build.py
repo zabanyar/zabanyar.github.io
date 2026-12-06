@@ -308,6 +308,13 @@ def main():
                                  **({"badge": meta["badge"], "about": meta.get("about")} if meta.get("badge") else {}), "levels": levels})
     json.dump(index, open(os.path.join(DOCS, "data", "courses.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     json.dump(jobs, open(os.path.join(ROOT, "tools", "tts_jobs.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+    # recordings that no lesson uses any more stay in the repo but are not deployed:
+    # Cloudflare Workers Free takes at most 20,000 files per version (wrangler reads docs/.assetsignore)
+    unused = sorted(os.path.relpath(f, DOCS).replace(os.sep, "/") for f in glob.glob(os.path.join(DOCS, "audio", "*", "*.mp3")))
+    unused = [u for u in unused if u not in jobs]
+    with open(os.path.join(DOCS, ".assetsignore"), "w", encoding="utf-8") as f:
+        f.write("# made by tools/build.py: recordings no lesson uses (not deployed; Workers Free allows 20,000 files)\n")
+        f.write("".join("/" + u + "\n" for u in unused))
     n = sum(len(l["units"]) for c in index["courses"] for l in c["levels"])
     print(f"{n} units built; audio jobs: {len(jobs)}; images: {len([v for v in images.values() if v])}; missing images: {''.join(sorted(missing_img))}")
 
