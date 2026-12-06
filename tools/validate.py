@@ -154,6 +154,20 @@ def validate(fn):
                 a = q.get("answer")
                 if not isinstance(a, int) or not (0 <= a < len(o)): err(errs, f"reading.questions[{i}]", "bad answer")
             if len(r.get("questions", [])) < 2: err(errs, "reading.questions", "need 3–4")
+    sp = d.get("speaking")
+    if sp is not None:
+        need_ts(errs, sp.get("title"), "speaking.title")
+        L = sp.get("lines", [])
+        if not (5 <= len(L) <= 10): err(errs, "speaking.lines", f"need 5–10 sentences to shadow, got {len(L)}")
+        for i, l in enumerate(L):
+            need_ts(errs, l, f"speaking.lines[{i}]")
+            if len(l.get("t", "").split()) > 24: err(errs, f"speaking.lines[{i}]", "too long to shadow (max 24 words)")
+        P = sp.get("prompts", [])
+        if not (2 <= len(P) <= 5): err(errs, "speaking.prompts", f"need 2–5 questions, got {len(P)}")
+        for i, q in enumerate(P):
+            need_ts(errs, q.get("q"), f"speaking.prompts[{i}].q")
+            need_ts(errs, q.get("a"), f"speaking.prompts[{i}].a")
+            if "h" in q and (not isinstance(q["h"], str) or not q["h"].strip() or len(q["h"]) > 90): err(errs, f"speaking.prompts[{i}].h", "h = a few target-language words to use (≤ 90 chars)")
     S = d.get("sentences", [])
     if uid != "u00" and not GU and len(S) < 5: err(errs, "sentences", "need 6–8")
     for i, s in enumerate(S): need_ts(errs, s, f"sentences[{i}]")

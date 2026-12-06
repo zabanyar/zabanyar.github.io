@@ -92,7 +92,7 @@ def numbers(t, lang):
         t = re.sub(r"\b(\d{1,2}):(\d\d)(?: Uhr)?", clock, t)
         def ordinal(m):
             w = num2words(int(m.group(2)), lang="de", to="ordinal")
-            return m.group(1) + (w + "n" if m.group(1).strip().lower() in ("am", "zum", "vom", "beim", "im", "dem") else w) + " "
+            return m.group(1) + (w + "n" if m.group(1).strip().lower() in ("am", "zum", "vom", "beim", "im", "dem", "den", "des") else w) + " "
         t = re.sub(r"(\b\w+ )(\d{1,2})\. (?=" + DE_MONTHS + ")", ordinal, t)
         t = re.sub(r"\b(\d+)\.(\d+)\b", lambda m: f"{de_num(int(m.group(1)))} Punkt {de_num(int(m.group(2)))}", t)       # 4.0
         t = re.sub(r"\b(\d+),(\d+)\b", lambda m: f"{de_num(int(m.group(1)))} Komma {' '.join(de_num(int(c)) for c in m.group(2))}", t)
@@ -262,6 +262,16 @@ def process_unit(course, u):
             add_audio(course, q["q"])
     for s in u.get("sentences", []):
         add_audio(course, s)
+    sp = u.get("speaking")
+    if sp:
+        # shadowing: the model talk and the model answers in the default voice, the questions in the other voice
+        other = "f" if COURSES[course]["default"] == "m" else "m"
+        add_audio(course, sp["title"])
+        for line in sp["lines"]:
+            add_audio(course, line)
+        for q in sp.get("prompts", []):
+            add_audio(course, q["q"], voice=other)
+            add_audio(course, q["a"])
     return u
 
 
@@ -294,7 +304,7 @@ def main():
                 offline.add(f"data/{course}/{lid}/{os.path.basename(fn)}")
                 files_in(u, offline)
                 units.append({"id": u["id"], "title": u["title"], "img": u.get("img"), "emoji": u.get("emoji"), "goals": u.get("goals", []),
-                              "has": {k: bool(u.get(k)) for k in ("letters", "sounds", "words", "phrases", "dialogue", "grammar", "reading")},
+                              "has": {k: bool(u.get(k)) for k in ("letters", "sounds", "words", "phrases", "dialogue", "grammar", "reading", "speaking")},
                               **({"kind": "grammar", "gn": len(u["grammar"]), "gt": [g["title"]["t"] for g in u["grammar"]]} if u.get("kind") == "grammar" else
                                  {"gn": len(u["grammar"]), "gs": [g["title"]["s"] for g in u["grammar"]]} if len(u.get("grammar", [])) > 2 else {})})
             lv = {"id": lid, "name": meta.get("level_names", {}).get(lid, LEVEL_NAME[sup][lid]), "units": units}
