@@ -41,7 +41,8 @@
         "phrases": false,
         "dialogue": false,
         "grammar": false,
-        "reading": false
+        "reading": false,
+        "speaking": false
        }
       },
       {
@@ -67,7 +68,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -93,7 +95,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        },
        "gn": 3,
        "gs": [
@@ -125,7 +128,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -151,7 +155,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -176,7 +181,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -202,7 +208,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        },
        "gn": 3,
        "gs": [
@@ -234,7 +241,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        },
        "gn": 3,
        "gs": [
@@ -266,7 +274,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        },
        "gn": 3,
        "gs": [
@@ -298,7 +307,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        },
        "gn": 3,
        "gs": [
@@ -330,7 +340,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        },
        "gn": 3,
        "gs": [
@@ -368,7 +379,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -394,7 +406,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -420,7 +433,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -445,7 +459,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -470,7 +485,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -496,7 +512,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -522,7 +539,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -548,7 +566,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        },
        "gn": 3,
        "gs": [
@@ -580,7 +599,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -606,7 +626,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       }
      ]
@@ -638,7 +659,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -663,7 +685,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -689,7 +712,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -714,7 +738,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -740,7 +765,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -766,7 +792,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -792,7 +819,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -818,7 +846,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -844,7 +873,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -870,7 +900,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       }
      ]
@@ -902,7 +933,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -928,7 +960,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -954,7 +987,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -980,7 +1014,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -1005,7 +1040,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -1031,7 +1067,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -1056,7 +1093,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -1081,7 +1119,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -1106,7 +1145,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -1131,7 +1171,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       }
      ]
@@ -1163,7 +1204,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -1189,7 +1231,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -1215,7 +1258,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -1241,7 +1285,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -1267,7 +1312,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -1293,7 +1339,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -1319,7 +1366,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -1345,7 +1393,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -1371,7 +1420,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -1397,7 +1447,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       }
      ]
@@ -1443,7 +1494,8 @@
         "phrases": true,
         "dialogue": false,
         "grammar": false,
-        "reading": false
+        "reading": false,
+        "speaking": false
        }
       },
       {
@@ -1468,7 +1520,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -1493,7 +1546,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -1517,7 +1571,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -1542,7 +1597,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -1566,7 +1622,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -1591,7 +1648,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        },
        "gn": 3,
        "gs": [
@@ -1622,7 +1680,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -1647,7 +1706,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -1672,7 +1732,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -1697,7 +1758,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -1723,7 +1785,8 @@
         "phrases": false,
         "dialogue": false,
         "grammar": true,
-        "reading": false
+        "reading": false,
+        "speaking": false
        },
        "kind": "grammar",
        "gn": 5,
@@ -1758,7 +1821,8 @@
         "phrases": false,
         "dialogue": false,
         "grammar": true,
-        "reading": false
+        "reading": false,
+        "speaking": false
        },
        "kind": "grammar",
        "gn": 6,
@@ -1794,7 +1858,8 @@
         "phrases": false,
         "dialogue": false,
         "grammar": true,
-        "reading": false
+        "reading": false,
+        "speaking": false
        },
        "kind": "grammar",
        "gn": 5,
@@ -1834,7 +1899,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -1859,7 +1925,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -1884,7 +1951,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -1909,7 +1977,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -1934,7 +2003,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -1959,7 +2029,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -1984,7 +2055,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -2008,7 +2080,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -2033,7 +2106,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -2057,7 +2131,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -2083,7 +2158,8 @@
         "phrases": false,
         "dialogue": false,
         "grammar": true,
-        "reading": false
+        "reading": false,
+        "speaking": false
        },
        "kind": "grammar",
        "gn": 5,
@@ -2118,7 +2194,8 @@
         "phrases": false,
         "dialogue": false,
         "grammar": true,
-        "reading": false
+        "reading": false,
+        "speaking": false
        },
        "kind": "grammar",
        "gn": 6,
@@ -2154,7 +2231,8 @@
         "phrases": false,
         "dialogue": false,
         "grammar": true,
-        "reading": false
+        "reading": false,
+        "speaking": false
        },
        "kind": "grammar",
        "gn": 6,
@@ -2196,7 +2274,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        },
        "gn": 3,
        "gs": [
@@ -2227,7 +2306,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -2252,7 +2332,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -2277,7 +2358,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -2302,7 +2384,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -2327,7 +2410,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -2352,7 +2436,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -2377,7 +2462,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -2402,7 +2488,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -2427,7 +2514,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       }
      ]
@@ -2458,7 +2546,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -2483,7 +2572,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -2508,7 +2598,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -2533,7 +2624,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -2558,7 +2650,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -2583,7 +2676,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -2608,7 +2702,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -2633,7 +2728,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -2658,7 +2754,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -2683,7 +2780,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       }
      ]
@@ -2714,7 +2812,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -2739,7 +2838,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -2764,7 +2864,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -2789,7 +2890,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -2814,7 +2916,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -2839,7 +2942,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -2864,7 +2968,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -2889,7 +2994,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -2914,7 +3020,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -2939,7 +3046,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       }
      ]
@@ -2985,7 +3093,8 @@
         "phrases": false,
         "dialogue": false,
         "grammar": false,
-        "reading": false
+        "reading": false,
+        "speaking": false
        }
       },
       {
@@ -3010,7 +3119,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -3034,7 +3144,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -3059,7 +3170,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        },
        "gn": 3,
        "gs": [
@@ -3090,7 +3202,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -3115,7 +3228,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -3139,7 +3253,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -3163,7 +3278,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -3187,7 +3303,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -3211,7 +3328,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -3235,7 +3353,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       }
      ]
@@ -3266,7 +3385,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -3291,7 +3411,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -3316,7 +3437,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -3341,7 +3463,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -3366,7 +3489,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -3391,7 +3515,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -3416,7 +3541,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -3441,7 +3567,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -3466,7 +3593,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -3491,7 +3619,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       }
      ]
@@ -3521,7 +3650,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -3545,7 +3675,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -3569,7 +3700,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -3594,7 +3726,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        },
        "gn": 3,
        "gs": [
@@ -3625,7 +3758,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -3650,7 +3784,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -3675,7 +3810,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -3700,7 +3836,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -3725,7 +3862,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -3750,7 +3888,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       }
      ]
@@ -3781,7 +3920,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -3806,7 +3946,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -3831,7 +3972,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -3856,7 +3998,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -3881,7 +4024,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -3906,7 +4050,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -3930,7 +4075,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -3955,7 +4101,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -3980,7 +4127,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -4004,7 +4152,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       }
      ]
@@ -4035,7 +4184,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -4060,7 +4210,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -4085,7 +4236,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -4110,7 +4262,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -4135,7 +4288,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -4160,7 +4314,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -4185,7 +4340,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -4210,7 +4366,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -4235,7 +4392,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -4260,7 +4418,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       }
      ]
@@ -4307,7 +4466,8 @@
         "phrases": false,
         "dialogue": false,
         "grammar": false,
-        "reading": false
+        "reading": false,
+        "speaking": false
        }
       },
       {
@@ -4333,7 +4493,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -4359,7 +4520,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -4385,7 +4547,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -4411,7 +4574,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -4437,7 +4601,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -4463,7 +4628,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        },
        "gn": 3,
        "gs": [
@@ -4494,7 +4660,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -4519,7 +4686,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -4544,7 +4712,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       },
       {
@@ -4569,7 +4738,8 @@
         "phrases": true,
         "dialogue": true,
         "grammar": true,
-        "reading": true
+        "reading": true,
+        "speaking": false
        }
       }
      ]
