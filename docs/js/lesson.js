@@ -10,7 +10,7 @@ export function lessonLabel(un, l, t) {
   if (l === "grammar2") { const g = un.grammar?.[2]; return [t("grammar2"), g?.title.s || un.gs?.[2] || t("D_grammar")]; }
   return [t("L_" + l), t("D_" + l)];
 }
-export const LESSON_ICONS = { letters: "🔤", sounds: "👄", words: "🖼️", phrases: "💬", grammar: "🧩", grammar2: "🧩", reading: "📖", test: "👑", review: "🔁" };
+export const LESSON_ICONS = { letters: "🔤", sounds: "👄", words: "🖼️", phrases: "💬", grammar: "🧩", grammar2: "🧩", reading: "📖", speaking: "🗣️", test: "👑", review: "🔁" };
 
 // theme units: up to two grammar points form the "grammar" lesson; a third (or more) becomes "grammar2", so no lesson gets too long
 export function grammarParts(n) { return n > 2 ? [[0, 1], Array.from({ length: n - 2 }, (_, i) => i + 2)] : [Array.from({ length: n }, (_, i) => i)]; }
@@ -24,6 +24,7 @@ export function lessonsFor(unit) {
   if (unit.phrases?.length || unit.dialogue) L.push("phrases");
   if (unit.grammar?.length) L.push(...(unit.grammar.length > 2 ? ["grammar", "grammar2"] : ["grammar"]));
   if (unit.reading) L.push("reading");
+  if (unit.speaking) L.push("speaking");
   if (unit.id !== "u00" || unit.reading) L.push("test");
   return L;
 }
@@ -182,6 +183,13 @@ export function buildLesson(course, unit, lid, target) {
     for (const s of sample(unit.sentences || [], Math.min(3, (unit.sentences || []).length))) S.push(mcFrom(s, sents, "listenMeaning"));
     for (const s of sample((unit.sentences || []).filter(short), 2)) S.push(orderStep(s));
     for (const s of sample((unit.sentences || []).filter(x => x.t.split(/\s+/).length <= 4), 1)) S.push(dictationStep(s));
+  } else if (lid === "speaking") {
+    // shadowing: a short model talk to speak along with, single sentences to echo without the text, then questions to answer aloud
+    const sp = unit.speaking;
+    S.push({ type: "shadow", sp });
+    const long = sp.lines.filter(l => l.t.split(/\s+/).length >= 6);
+    for (const l of sample(long.length >= 3 ? long : sp.lines, Math.min(3, sp.lines.length))) S.push({ type: "echo", item: l });
+    for (const q of sp.prompts || []) S.push({ type: "speak", q });
   } else if (lid === "test") {
     // the unit test: every part of the unit (words, phrases, dialogue, each grammar point, sentences, reading),
     // and nothing asked twice, so no question shows the answer to another one
@@ -245,11 +253,14 @@ function stepSummary(st) {
   if (st.g) out.grammar = { id: st.g.id, title: st.g.title?.t };
   if (st.d) out.dialogue = st.d.title?.t;
   if (st.r) out.reading = st.r.title?.t;
+  if (st.sp) out.speaking = st.sp.title?.t;
+  if (st.item) out.t = st.item.t;
+  if (st.q) { out.prompt_t = st.q.q?.t; out.reveal = st.q.a?.t; }
   if (st.sound) out.sound = st.sound.t;
   if (st.pairs) out.pairs = st.pairs.map(w => `${w.t} = ${w.s}`);
   return out;
 }
-function summaryText(o) { return [o.prompt_t, o.prompt_gap, o.prompt_cue, o.prompt_s, o.word?.t, o.phrase?.t, o.grammar?.title, o.dialogue, o.reading, o.t, o.sound].filter(Boolean)[0] || o.label || ""; }
+function summaryText(o) { return [o.prompt_t, o.prompt_gap, o.prompt_cue, o.prompt_s, o.word?.t, o.phrase?.t, o.grammar?.title, o.dialogue, o.reading, o.speaking, o.t, o.sound].filter(Boolean)[0] || o.label || ""; }
 
 function modal(children, onClose) {
   const prev = document.activeElement;
@@ -589,6 +600,69 @@ export function runLesson(root, steps, { target, onExit, onDone, ctx = {}, gramm
       const trBtn = h("button", { class: "btn secondary", type: "button", onclick: () => { box.classList.toggle("hide-tr"); trBtn.textContent = box.classList.contains("hide-tr") ? t("showTr") : t("hideTr"); } }, t("showTr"));
       el.append(h("div", { class: "prompt" }, "📖 ", T(r.title.t), h("span", { class: "muted" }, " — " + r.title.s)),
         h("div", { class: "row" }, playBtn, trBtn), box);
+      continueBar(t("next"));
+    },
+    shadow(el, { sp }) {
+      // the learner listens to a sentence, then says it aloud in the pause that follows (same speed and melody), sentence by sentence
+      const rows = sp.lines.map(l => {
+        const row = h("div", { class: "sent" }, sayBtn(l.a, { small: true }), sayBtn(l.a, { small: true, slow: true }),
+          h("div", { style: { flex: 1 } }, h("div", {}, T(l.t)), h("div", { class: "tr" }, l.s)));
+        return { row, l };
+      });
+      const box = h("div", { class: "card reading hide-tr" }, rows.map(x => x.row));
+      let mode = null;   // "all" | "shadow" | null
+      const wait = ms => new Promise(r => setTimeout(r, ms));
+      const turn = h("div", { class: "yourturnmsg", role: "status", hidden: true });
+      const clear = () => { rows.forEach(x => x.row.classList.remove("active", "yourturn")); turn.hidden = true; };
+      const run = async m => {
+        if (mode) { mode = null; stop(); clear(); setBtns(); return; }
+        mode = m; setBtns();
+        for (const x of rows) {
+          if (mode !== m) break;
+          x.row.classList.add("active"); x.row.scrollIntoView({ block: "nearest", behavior: "smooth" });
+          const finished = await play(x.l.a);
+          if (finished === false || mode !== m) break;
+          if (m === "shadow") {
+            x.row.classList.add("yourturn"); turn.textContent = "🎙 " + t("yourTurn"); turn.hidden = false;
+            await wait(1200 + 520 * x.l.t.split(/\s+/).length);
+            turn.hidden = true;
+          } else await wait(250);
+          x.row.classList.remove("active", "yourturn");
+        }
+        clear(); mode = null; setBtns();
+      };
+      const allBtn = h("button", { class: "btn secondary", type: "button", onclick: () => run("all") });
+      const shBtn = h("button", { class: "btn", type: "button", onclick: () => run("shadow") });
+      const setBtns = () => { allBtn.textContent = mode === "all" ? t("stopBtn") : "▶ " + t("playAll"); shBtn.textContent = mode === "shadow" ? t("stopBtn") : "🗣 " + t("shadowBtn"); };
+      setBtns();
+      const trBtn = h("button", { class: "btn secondary", type: "button", onclick: () => { box.classList.toggle("hide-tr"); trBtn.textContent = box.classList.contains("hide-tr") ? t("showTr") : t("hideTr"); } }, t("showTr"));
+      el.append(h("div", { class: "prompt" }, "🗣 ", T(sp.title.t), h("span", { class: "muted" }, " — " + sp.title.s)),
+        h("div", { class: "muted" }, t("shadowHint")),
+        h("div", { class: "row wrap" }, shBtn, allBtn, trBtn), turn, box);
+      continueBar(t("next"));
+    },
+    echo(el, { item }) {
+      // hear a sentence without seeing it, say it aloud, then check with the text
+      const text = h("div", { class: "card stack", hidden: true }, h("div", { class: "q-big", style: { fontSize: "1.3rem" } }, T(item.t)), h("div", { class: "muted center" }, item.s));
+      const show = h("button", { class: "btn secondary block", type: "button", onclick: () => { text.hidden = false; show.remove(); } }, "👁 " + t("showText"));
+      el.append(h("div", { class: "prompt" }, t("echoLabel")),
+        h("div", { class: "row", style: { justifyContent: "center", gap: "16px" } }, sayBtn(item.a), sayBtn(item.a, { slow: true })),
+        h("div", { class: "muted center" }, t("echoHint")), show, text);
+      if (autoplayOn()) setTimeout(() => play(item.a), 250);
+      continueBar(t("next"));
+    },
+    speak(el, { q }) {
+      // a question to answer aloud; a spoken model answer can be shown afterwards
+      const model = h("div", { class: "card stack", hidden: true },
+        h("div", { class: "muted small" }, t("modelAnswer")),
+        h("div", { class: "row", style: { alignItems: "flex-start", gap: "10px" } }, sayBtn(q.a.a, { small: true }), sayBtn(q.a.a, { small: true, slow: true }),
+          h("div", { style: { flex: 1 } }, h("div", { style: { fontSize: "1.15rem", fontWeight: 700 } }, T(q.a.t)), h("div", { class: "muted" }, q.a.s))));
+      const show = h("button", { class: "btn secondary block", type: "button", onclick: () => { model.hidden = false; show.remove(); play(q.a.a); } }, "💡 " + t("showModel"));
+      el.append(h("div", { class: "prompt" }, t("speakLabel")),
+        h("div", { class: "cue" }, sayBtn(q.q.a, { small: true }), h("div", {}, h("div", { class: "q-big cue-t" }, T(q.q.t)), h("div", { class: "muted" }, q.q.s))),
+        q.h ? h("div", { class: "why" }, "🧩 " + t("useWords") + " ", T(q.h)) : null,
+        h("div", { class: "muted center" }, t("speakHint")), show, model);
+      if (autoplayOn()) setTimeout(() => play(q.q.a), 250);
       continueBar(t("next"));
     },
     mc(el, step) {

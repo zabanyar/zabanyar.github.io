@@ -234,6 +234,7 @@ function lessonIds(un) {
   if (un.has.phrases || un.has.dialogue) L.push("phrases");
   if (un.has.grammar) L.push(...((un.gn || 0) > 2 ? ["grammar", "grammar2"] : ["grammar"]));
   if (un.has.reading) L.push("reading");
+  if (un.has.speaking) L.push("speaking");
   if (un.id !== "u00" || un.has.reading) L.push("test");
   return L;
 }
