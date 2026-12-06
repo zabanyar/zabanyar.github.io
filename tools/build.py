@@ -44,9 +44,14 @@ missing_img = set()
 LEVEL = "A1"
 
 
+# a voice that was re-made gets a tag here, so its files get new names (phones keep audio cached by name forever)
+VOICE_V = {"de_f": "cfix"}   # Dec 2026: the female German voice lost the ch of "ich"; fixed copy of the model (tools/fix_kerstin.py)
+
+
 def akey(course, voice, text):
     vv = COURSES[course].get("vv")   # voice-set version: changing a course's voices gives new file names
-    h = hashlib.sha1((f"{voice}|{text}" if not vv else f"{voice}@{vv}|{text}").encode("utf-8")).hexdigest()[:12]
+    tag = voice + (f"@{vv}" if vv else "") + (f"#{VOICE_V[voice]}" if voice in VOICE_V else "")
+    h = hashlib.sha1(f"{tag}|{text}".encode("utf-8")).hexdigest()[:12]
     return f"audio/{course}/{h}.mp3"
 
 

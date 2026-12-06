@@ -10,7 +10,9 @@ TTS = os.environ.get("ZY_TTS_MODELS", "/home/claude/tts")
 VOICES = {
     "en_f": ("kokoro-en-v0_19", 3),            # Kokoro "Sarah" (American, female)
     "en_m": ("kokoro-en-v0_19", 6),            # Kokoro "Michael" (American, male)
-    "de_f": ("vits-piper-de_DE-kerstin-low", 0),
+    # kerstin's tokens.txt has only the precomposed "ç", but the phonemizer sends c + U+0327, so "ich" lost its ch sound.
+    # The "-cfix" copy maps "c" to the id of "ç" (German never uses a plain c phoneme). Make it with tools/fix_kerstin.py.
+    "de_f": ("vits-piper-de_DE-kerstin-low-cfix", 0),
     "de_m": ("vits-piper-de_DE-thorsten-high", 0),
     "tr_f": ("vits-piper-tr_TR-dfki-medium", 0),
     "tr_m": ("vits-piper-tr_TR-fahrettin-medium", 0),
