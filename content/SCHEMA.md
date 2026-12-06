@@ -108,3 +108,17 @@ support language's script (Persian script for en-fa and tr-fa; omit for de-en un
   - Function / correct sentence: `{"type":"choice","task":"Which reply fits?","cue":"Thank you very much!","t":"___","options":["You're welcome.","Nice to meet you.","See you."],"answer":0,"why":"…","s":"…"}`
     (`t` may be just `___`; options are whole sentences; exactly one fits).
 - Reading questions may test inference (the answer follows clearly from the text without being written there word for word).
+
+## Additions (December 2026): speaking lesson
+- Optional unit field `speaking` (shadowing practice, nothing is recorded or graded). The lesson appears between Reading and the unit test.
+  ```jsonc
+  "speaking": {
+    "title": { "t": "Warum erinnern?", "s": "Why remember?" },
+    "lines": [ { "t": "…", "s": "…" } ],          // 5–10 connected sentences, each at most 24 words; the learner shadows them one by one
+    "prompts": [                                   // 2–5 questions to answer aloud
+      { "q": { "t": "Frage?", "s": "Question?" }, "a": { "t": "Musterantwort.", "s": "Model answer." }, "h": "words · to use" }   // h is optional
+    ]
+  }
+  ```
+  Steps in the app: shadow (play all, or sentence by sentence with a pause for the learner), echo (listen without the text, then reveal it),
+  speak (question, words to use, model answer). Audio: lines and model answers in the course's default voice, questions in the other voice.
