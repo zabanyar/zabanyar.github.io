@@ -350,7 +350,11 @@
         "همیشه، معمولاً، هرگز"
        ]
       }
-     ]
+     ],
+     "off": {
+      "mb": 10,
+      "rev": "4eff2b79ac"
+     }
     },
     {
      "id": "A2",
@@ -630,7 +634,11 @@
         "speaking": false
        }
       }
-     ]
+     ],
+     "off": {
+      "mb": 14,
+      "rev": "dbf7b262f1"
+     }
     },
     {
      "id": "B1",
@@ -904,7 +912,11 @@
         "speaking": false
        }
       }
-     ]
+     ],
+     "off": {
+      "mb": 16,
+      "rev": "7c34ba682f"
+     }
     },
     {
      "id": "B2",
@@ -1175,7 +1187,11 @@
         "speaking": false
        }
       }
-     ]
+     ],
+     "off": {
+      "mb": 19,
+      "rev": "7600f50a63"
+     }
     },
     {
      "id": "C1",
@@ -1451,7 +1467,11 @@
         "speaking": false
        }
       }
-     ]
+     ],
+     "off": {
+      "mb": 20,
+      "rev": "682b06d6f2"
+     }
     }
    ]
   },
@@ -1871,7 +1891,11 @@
         "um acht Uhr, am Abend, im Mai"
        ]
       }
-     ]
+     ],
+     "off": {
+      "mb": 11,
+      "rev": "b6467e6c22"
+     }
     },
     {
      "id": "A2",
@@ -2245,7 +2269,11 @@
         "Könnten Sie mir helfen? Ich werde morgen kommen."
        ]
       }
-     ]
+     ],
+     "off": {
+      "mb": 18,
+      "rev": "ef47063566"
+     }
     },
     {
      "id": "B1",
@@ -2518,7 +2546,11 @@
         "speaking": false
        }
       }
-     ]
+     ],
+     "off": {
+      "mb": 17,
+      "rev": "a90d2279ef"
+     }
     },
     {
      "id": "B2",
@@ -2784,7 +2816,11 @@
         "speaking": false
        }
       }
-     ]
+     ],
+     "off": {
+      "mb": 17,
+      "rev": "9b4f47be18"
+     }
     },
     {
      "id": "C1",
@@ -3050,7 +3086,11 @@
         "speaking": false
        }
       }
-     ]
+     ],
+     "off": {
+      "mb": 20,
+      "rev": "df14d7b38f"
+     }
     }
    ]
   },
@@ -3357,7 +3397,11 @@
         "speaking": false
        }
       }
-     ]
+     ],
+     "off": {
+      "mb": 8,
+      "rev": "ca1bc2749d"
+     }
     },
     {
      "id": "A2",
@@ -3623,7 +3667,11 @@
         "speaking": false
        }
       }
-     ]
+     ],
+     "off": {
+      "mb": 14,
+      "rev": "f91b4decdc"
+     }
     },
     {
      "id": "B1",
@@ -3892,7 +3940,11 @@
         "speaking": false
        }
       }
-     ]
+     ],
+     "off": {
+      "mb": 16,
+      "rev": "cdde02e9c8"
+     }
     },
     {
      "id": "B2",
@@ -4156,7 +4208,11 @@
         "speaking": false
        }
       }
-     ]
+     ],
+     "off": {
+      "mb": 18,
+      "rev": "1a67c041b1"
+     }
     },
     {
      "id": "C1",
@@ -4422,7 +4478,11 @@
         "speaking": false
        }
       }
-     ]
+     ],
+     "off": {
+      "mb": 22,
+      "rev": "40969feee1"
+     }
     }
    ]
   },
@@ -4742,7 +4802,11 @@
         "speaking": false
        }
       }
-     ]
+     ],
+     "off": {
+      "mb": 10,
+      "rev": "dacef452fc"
+     }
     },
     {
      "id": "A2",
