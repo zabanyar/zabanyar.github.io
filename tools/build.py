@@ -278,7 +278,7 @@ def process_unit(course, u):
 def files_in(obj, acc):
     if isinstance(obj, dict):
         for k, v in obj.items():
-            if k in ("a", "pla", "img") and isinstance(v, str):
+            if k in ("a", "pla", "ca", "img") and isinstance(v, str):   # ca = recording of a cue sentence
                 acc.add(v)
             else:
                 files_in(v, acc)
