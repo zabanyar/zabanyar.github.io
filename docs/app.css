@@ -348,3 +348,12 @@ html.nopr .pr, html.nopr .wordrow .pr { display: none; }
 .sent.active { background: color-mix(in srgb, var(--accent) 12%, transparent); border-radius: 10px; }
 .sent.yourturn { outline: 3px dashed var(--accent); outline-offset: 2px; border-radius: 10px; }
 .card[hidden] { display: none; }
+
+/* use without internet: one row per level */
+.offrows { display: grid; gap: 8px; }
+.offrow { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 0; border-top: 1px solid var(--line); }
+.offrow:first-child { border-top: 0; }
+.btn.small { min-height: 40px; padding: 0 14px; font-size: .95rem; border-radius: 12px; }
+.offname { flex: 1; min-width: 0; }
+.offbtns { display: flex; align-items: center; gap: 6px; flex: none; }
+.offrow .btn { white-space: nowrap; flex: none; }
