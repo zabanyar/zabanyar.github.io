@@ -292,7 +292,7 @@ def main():
     index = {"version": 2, "courses": []}
     for course, meta in COURSES.items():
         sup = meta["support"]
-        offline = set(); levels = []
+        offline = set(); levels = []; by_level = {}
         for lid in meta.get("levels", LEVELS):   # a course may use only some levels (e.g. a special-purpose course)
             LEVEL = lid
             units = []
@@ -301,8 +301,9 @@ def main():
                 out = os.path.join(DOCS, "data", course, lid, os.path.basename(fn))
                 os.makedirs(os.path.dirname(out), exist_ok=True)
                 json.dump(u, open(out, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
-                offline.add(f"data/{course}/{lid}/{os.path.basename(fn)}")
-                files_in(u, offline)
+                mine = by_level.setdefault(lid, set())
+                mine.add(f"data/{course}/{lid}/{os.path.basename(fn)}")
+                files_in(u, mine)
                 units.append({"id": u["id"], "title": u["title"], "img": u.get("img"), "emoji": u.get("emoji"), "goals": u.get("goals", []),
                               "has": {k: bool(u.get(k)) for k in ("letters", "sounds", "words", "phrases", "dialogue", "grammar", "reading", "speaking")},
                               **({"kind": "grammar", "gn": len(u["grammar"]), "gt": [g["title"]["t"] for g in u["grammar"]]} if u.get("kind") == "grammar" else
@@ -310,8 +311,22 @@ def main():
             lv = {"id": lid, "name": meta.get("level_names", {}).get(lid, LEVEL_NAME[sup][lid]), "units": units}
             if not units:
                 lv["outline"] = LEVEL_OUTLINE[sup].get(lid, "")
+            else:
+                # saving one level for use without internet: its size, and a stamp that changes whenever a lesson or a
+                # recording of the level changes (the app then brings the saved copy up to date)
+                mine = by_level[lid]; mine.discard(None)
+                stamp = hashlib.sha1()
+                for x in sorted(mine):
+                    stamp.update(x.encode())
+                    if x.endswith(".json"):
+                        stamp.update(open(os.path.join(DOCS, x), "rb").read())
+                size = sum(os.path.getsize(os.path.join(DOCS, x)) for x in mine if os.path.exists(os.path.join(DOCS, x)))
+                lv["off"] = {"mb": max(1, round(size / 1e6)), "rev": stamp.hexdigest()[:10]}
+                offline |= mine
             levels.append(lv)
         offline.discard(None)
+        json.dump({"levels": {lid: {"files": sorted(fs)} for lid, fs in by_level.items()}},
+                  open(os.path.join(DOCS, "data", course, "offline.json"), "w"), separators=(",", ":"))
         meta["mb"] = round(sum(os.path.getsize(os.path.join(DOCS, x)) for x in offline if os.path.exists(os.path.join(DOCS, x))) / 1e6)
         json.dump(sorted(offline), open(os.path.join(DOCS, "data", course, "files.json"), "w"), indent=0)
         index["courses"].append({"id": course, **{k: meta[k] for k in ("target", "support", "dir", "tdir", "name", "color", "mb")},
