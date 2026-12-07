@@ -8,7 +8,7 @@ Courses:
 - `tr-fa` — learn **Turkish**, support language **Persian**
 
 Field naming: `t` = text in the TARGET language (what the learner studies; gets audio).
-`s` = translation / explanation in the SUPPORT language. `order` exercises may have `alts`: other correct word orders (same tiles), also accepted. `pr` = pronunciation hint written in the
+`s` = translation / explanation in the SUPPORT language. `order` exercises may have `alts`: other correct word orders (same tiles), also accepted. Short sentences, phrases and dialogue lines (up to 8 words) are also used as word-order tasks, so each of them needs `alts` too whenever another natural order exists (German: "Das sehe ich anders." → "Ich sehe das anders."); the check ignores capitals and punctuation, so an unlisted correct order is marked wrong. A meaning (`s`) may carry notes that quote the word itself, e.g. "custom (plural: die Sitten)" or "mood; gute Laune haben = to be in a good mood": the app hides such notes wherever the meaning is the question or an answer option (`askGloss` in `docs/js/lesson.js`) and shows the full meaning on the word card. `pr` = pronunciation hint written in the
 support language's script (Persian script for en-fa and tr-fa; omit for de-en unless really useful).
 
 ```jsonc
