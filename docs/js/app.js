@@ -239,33 +239,104 @@ function lessonIds(un) {
   return L;
 }
 
+// ---------- use without internet ----------
+// Each level can be saved on the device (lessons, pictures, recordings). What is saved is remembered per course in
+// localStorage (PFX:off2:<course> = {"A1": "<stamp>", …}). The stamp comes from courses.json (level.off.rev) and changes
+// whenever a lesson or a recording of that level changes; saved levels are then brought up to date in the background.
+const CONTENT_CACHE = PFX + "-content-v1";
+const offKey = cid => PFX + ":off2:" + cid;
+function offSaved(c) {
+  let o = null; try { o = JSON.parse(lsGet(offKey(c.id)) || "null"); } catch {}
+  // saved earlier with the "whole language" button: every level counts as saved, and is checked once
+  if (!o && lsGet(PFX + ":off:" + c.id)) o = Object.fromEntries(c.levels.filter(l => l.units.length).map(l => [l.id, ""]));
+  return o || {};
+}
+function offStore(c, o) { lsSet(offKey(c.id), JSON.stringify(o)); }
+const offStale = c => { const o = offSaved(c); return Object.keys(o).filter(l => { const lv = c.levels.find(x => x.id === l); return lv?.off && lv.off.rev !== o[l]; }); };
+let offJob = null;   // one download at a time: { cid, levels, p (0…1), auto }
+const offTell = () => document.dispatchEvent(new CustomEvent("offchange"));
+async function offDownload(c, levels, auto = false) {
+  if (offJob || !("caches" in window)) return -1;
+  offJob = { cid: c.id, levels, p: 0, auto }; offTell();
+  let failed = 0;
+  try {
+    const list = await getJSON(`data/${c.id}/offline.json`);
+    const files = [...new Set(["data/courses.json", `data/${c.id}/offline.json`, ...levels.flatMap(l => list.levels[l]?.files || [])])];
+    const cache = await caches.open(CONTENT_CACHE);
+    try { await navigator.storage?.persist?.(); } catch {}
+    let n = 0;
+    const one = async f => {
+      try {
+        if (f.endsWith(".json")) { const r = await fetch(f, { cache: "reload" }); if (!r.ok) throw new Error(f); await cache.put(f, r); }   // lesson texts: always the newest
+        else if (!(await cache.match(f))) await cache.add(f);   // recordings and pictures never change under the same name
+      } catch { failed++; }
+      n++;
+    };
+    for (let i = 0; i < files.length; i += 12) {
+      await Promise.all(files.slice(i, i + 12).map(one));
+      offJob.p = n / files.length; offTell();
+      if (failed > 40 && failed === n) break;   // no connection at all: stop early
+    }
+    if (!failed) { const o = offSaved(c); for (const l of levels) o[l] = c.levels.find(x => x.id === l)?.off?.rev || ""; offStore(c, o); }
+  } catch { failed = failed || 1; }
+  offJob = null; offTell();
+  return failed;
+}
+async function offRemove(c, level) {
+  const o = offSaved(c); delete o[level]; offStore(c, o);
+  try {
+    const list = await getJSON(`data/${c.id}/offline.json`);
+    const keep = new Set(Object.keys(o).flatMap(l => list.levels[l]?.files || []));
+    const cache = await caches.open(CONTENT_CACHE);
+    // recordings and lesson texts of this level only; pictures are tiny and shared
+    const gone = (list.levels[level]?.files || []).filter(f => !keep.has(f) && (f.startsWith("audio/") || f.startsWith(`data/${c.id}/${level}/`)));
+    for (let i = 0; i < gone.length; i += 40) await Promise.all(gone.slice(i, i + 40).map(f => cache.delete(f)));
+  } catch {}
+  offTell();
+}
+// new or corrected lessons: refresh the saved levels quietly (not on a data-saving connection; the card then offers a button)
+async function offSync() {
+  if (!("caches" in window) || navigator.onLine === false || navigator.connection?.saveData) return;
+  const idx = await index().catch(() => null); if (!idx) return;
+  for (const c of idx.courses) { const stale = offStale(c); if (stale.length && !offJob) await offDownload(c, stale, true); }
+}
 function offlineCard(c) {
-  const st = h("span", { class: "muted small", role: "status" });
+  if (!("caches" in window)) return h("span");
+  const levels = c.levels.filter(l => l.units.length);
+  const rows = h("div", { class: "offrows" });
+  const st = h("div", { class: "muted small", role: "status" });
+  const used = h("div", { class: "muted small" });
   const bar = h("div", { class: "progressbar", style: { display: "none" } }, h("i", { style: { width: "0%" } }));
-  const key = PFX + ":off:" + c.id;
-  const saved = !!lsGet(key);
-  const btn = h("button", { class: "btn secondary", onclick: async () => {
-    if (!("caches" in window)) return;
-    btn.disabled = true; bar.style.display = ""; st.textContent = t("downloading");
-    try {
-      const files = await getJSON(`data/${c.id}/files.json`);
-      const all = ["data/courses.json", ...files];
-      const cache = await caches.open(PFX + "-content-v1");
-      try { await navigator.storage?.persist?.(); } catch {}
-      let n = 0, failed = 0;
-      for (let i = 0; i < all.length; i += 16) {
-        await Promise.all(all.slice(i, i + 16).map(async f => { try { if (!(await cache.match(f))) await cache.add(f); } catch { failed++; } n++; }));
-        bar.firstChild.style.width = Math.round(100 * n / all.length) + "%";
-        st.textContent = `${t("downloading")} ${num(Math.round(100 * n / all.length))}%`;
-      }
-      if (failed) { st.textContent = "⚠️ " + t("offlineFailed").replace("{n}", num(failed)); btn.disabled = false; btn.textContent = "↻ " + t("tryAgain"); return; }
-      lsSet(key, String(Date.now()));
-      st.textContent = t("downloaded"); btn.textContent = t("downloaded");
-    } catch { st.textContent = "⚠️"; btn.disabled = false; }
-  } }, saved ? t("downloaded") : "⬇️ " + t("download"));
-  return h("details", { class: "card", style: { marginTop: "12px" } },
-    h("summary", { style: { fontWeight: 800 } }, "📶 " + t("offline")),
-    h("p", { class: "muted small" }, t("offlineDesc"), c.mb ? ` (≈ ${num(c.mb)} MB)` : ""), h("div", { class: "stack" }, btn, bar, st));
+  let note = "";
+  const run = async ls => {
+    note = "";
+    const failed = await offDownload(c, ls);
+    note = failed > 0 ? "⚠️ " + (navigator.onLine === false ? t("offNoNet") : t("offlineFailed").replace("{n}", num(failed))) : failed === 0 ? "✓ " + t("offReady") : "";
+    draw();
+  };
+  const draw = () => {
+    const o = offSaved(c); const stale = offStale(c); const busy = offJob && offJob.cid === c.id ? offJob : null;
+    rows.replaceChildren(...levels.map(l => {
+      const saved = l.id in o, old = stale.includes(l.id), working = busy && busy.levels.includes(l.id);
+      const label = working ? "… " + num(Math.round(100 * busy.p)) + "%" : !saved ? "⬇️ " + t("offSave") : old ? "↻ " + t("offUpdate") : "✓ " + t("offSavedShort");
+      const b = h("button", { class: "btn small" + (saved && !old ? " secondary" : ""), type: "button", disabled: !!offJob, onclick: () => run([l.id]) }, label);
+      const x = saved && !offJob ? h("button", { class: "iconbtn", type: "button", "aria-label": `${t("offRemove")} ${l.id}`, title: t("offRemove"),
+        onclick: async () => { if (await ask(tf("offRemoveSure", { level: l.id }), t("offRemove"), t("cancel"))) { await offRemove(c, l.id); note = ""; draw(); } } }, "🗑") : null;
+      return h("div", { class: "offrow" }, h("div", { class: "offname" }, h("div", {}, h("b", {}, l.id), " ", h("span", { class: "small" }, l.name)), l.off ? h("div", { class: "muted small" }, h("bdi", { dir: "ltr" }, `≈ ${num(l.off.mb)} MB`)) : null), h("div", { class: "offbtns" }, x, b));
+    }));
+    bar.style.display = busy ? "" : "none"; if (busy) bar.firstChild.style.width = Math.round(100 * busy.p) + "%";
+    st.textContent = busy ? (busy.auto ? t("offUpdating") : t("downloading")) + " " + num(Math.round(100 * busy.p)) + "%" : note || (stale.length ? t("offOutdated") : Object.keys(o).length ? "✓ " + t("offUpToDate") : "");
+    navigator.storage?.estimate?.().then(e => { if (e?.usage > 5e6) used.textContent = tf("offUsed", { n: num(Math.round(e.usage / 1e6)) }); }).catch(() => {});
+  };
+  const missing = () => levels.filter(l => !(l.id in offSaved(c))).map(l => l.id);
+  const all = h("button", { class: "btn secondary small", type: "button", onclick: () => run([...new Set([...missing(), ...offStale(c)])]) }, "⬇️ " + t("offAll") + (c.mb ? ` (≈ ${num(c.mb)} MB)` : ""));
+  const card = h("div", { class: "card stack offline", style: { marginTop: "12px" } },
+    h("h3", { style: { margin: 0 } }, "📶 " + t("offline")), h("p", { class: "muted small", style: { margin: 0 } }, t("offDesc")), rows, bar, st, all, used);
+  const onChange = () => { if (!card.isConnected) { document.removeEventListener("offchange", onChange); return; } all.style.display = levels.length > 1 && (missing().length + offStale(c).length) > 0 ? "" : "none"; all.disabled = !!offJob; draw(); };
+  document.addEventListener("offchange", onChange);
+  all.style.display = levels.length > 1 && (missing().length + offStale(c).length) > 0 ? "" : "none"; all.disabled = !!offJob;
+  draw();
+  return card;
 }
 
 async function viewUnit(cid, key) {
@@ -490,6 +561,8 @@ async function route() {
     return await viewHome();
   } catch (e) {
     console.error(e);
+    if (navigator.onLine === false) { app.replaceChildren(topbar("📶", "#/"), h("div", { class: "card stack" }, h("div", {}, t("offNotSaved")),
+      h("div", { class: "row", style: { gap: "10px" } }, h("button", { class: "btn", onclick: () => route() }, "↻"), h("a", { class: "btn secondary", href: "#/" }, "🏠")))); return; }
     app.replaceChildren(topbar("⚠️", "#/"), h("div", { class: "card stack" },
       ...(SITE.multiLogin ? ["مشکلی پیش آمد. اینترنت را بررسی کنید و دوباره امتحان کنید.", "Something went wrong — check the connection and try again.", "Bir sorun oluştu — bağlantıyı kontrol edip tekrar deneyin."]
         : ["Something went wrong — check the connection and try again."]).map(x => h("div", {}, x)),
@@ -513,6 +586,9 @@ store.onSync(s => {
 });
 store.onSync(s => { if (s === "unknown") { toast(SITE.multiLogin ? `${SITE.strings.fa.unknownName} · Unknown name · Bilinmeyen ad` : t("unknownName")); store.logout(); go("#/login"); } });
 route();
+// saved levels: fetch new or corrected lessons shortly after start, and again when the connection comes back
+setTimeout(() => offSync().catch(() => {}), 6000);
+addEventListener("online", () => setTimeout(() => offSync().catch(() => {}), 3000));
 if (store.currentUser()) store.sync();
 
 // ---------- updates ----------

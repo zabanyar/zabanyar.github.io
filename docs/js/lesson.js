@@ -51,6 +51,27 @@ function picPool(pool, item) {
   const k = picKey(item);
   return pool.filter(x => x !== item && x.t !== item.t && picKey(x) && picKey(x) !== k);
 }
+// The meaning shown as a question (or as an answer option) must not give the word away. Notes inside a meaning that quote
+// the word itself ("(plural: die Sitten)", "(misst, maß, hat gemessen)", "; gute Laune haben = to be in a good mood")
+// are left out there; the full meaning is still shown on the word card and after answering.
+const LATIN3 = /[A-Za-z\u00C0-\u024F]{3}/;
+export function askGloss(w) {
+  const full = String(w.s || "");
+  const stems = String(w.t || "").toLowerCase().split(/[^\p{L}]+/u).filter(x => x.length >= 4).map(x => x.slice(0, Math.max(4, x.length - 2)));
+  const main = full.replace(/\([^)]*\)/g, "");
+  const foreignScript = /\p{L}/u.test(main) && !/\p{Script=Latin}/u.test(main);   // e.g. a Persian meaning: a Latin note in it quotes the language being learned
+  const tells = part => {
+    const p = part.toLowerCase();
+    return /[:=]/.test(p) || stems.some(k => p.includes(k)) || (foreignScript && LATIN3.test(p)) ||
+      (currentTarget === "de" && /(^|[\s,])(hat|ist|ich|du|er|wir|ihr)\s+\p{L}{2,}/u.test(p));
+  };
+  let out = full.replace(/\s*\(([^)]*)\)/g, (m, inner) => (tells(inner) ? "" : m));
+  const parts = out.split(/\s*[;؛·]\s*/);
+  if (parts.length > 1) { const sep = out.match(/\s*[;؛·]\s*/)[0]; out = parts.filter((seg, k) => k === 0 || !tells(seg)).join(sep); }
+  if (out.includes("=") && !out.includes(";")) out = out.split("=").pop();
+  out = out.replace(/\s{2,}/g, " ").trim();
+  return out || full;
+}
 function mcFrom(item, pool, kind, srsId) {
   // kind: pic (hear/see word, choose picture) | word (see picture, choose word) | meaning (target → support) |
   //       reverse (support → target) | listen (hear → choose word or picture) | listenMeaning (hear a sentence → choose what was said)
@@ -63,15 +84,15 @@ function mcFrom(item, pool, kind, srsId) {
   const pics = kind === "pic" || (kind === "listen" && !!picKey(item) && new Set(picPool(pool, item).map(picKey)).size >= 3);
   const dis = pics ? others(picPool(pool, item), item, 3, picKey)
     : kind === "word" ? others(pool.filter(x => x.t !== item.t && picKey(x) !== picKey(item)), item, 3, x => x.t)
-    : others(pool.filter(x => x.t !== item.t && x.s !== item.s), item, 3, kind === "meaning" ? (x => x.s) : (x => x.t));
+    : others(pool.filter(x => x.t !== item.t && x.s !== item.s && askGloss(x) !== askGloss(item)), item, 3, kind === "meaning" ? askGloss : (x => x.t));
   const opts = shuffle([item, ...dis]);
   const answer = opts.indexOf(item);
   const step = { type: "mc", answer, srs: srsId, a: item.a, reveal: item.t, revealPr: item.pr };
   const picOpt = o => ({ img: o.sym ? null : o.img, emoji: o.emoji, label: o.t });
   if (kind === "pic") { step.label = t("q_pic"); step.prompt = { t: item.t, pr: item.pr, a: item.a, autoplay: true }; step.options = opts.map(picOpt); step.pics = true; }
   if (kind === "word") { step.label = t("q_word"); step.prompt = { img: item.img, emoji: item.emoji }; step.options = opts.map(o => ({ t: o.t, pr: o.pr })); }
-  if (kind === "meaning") { step.label = t("q_meaning"); step.prompt = { t: item.t, pr: item.pr, a: item.a, autoplay: true }; step.options = opts.map(o => ({ s: o.s })); step.reveal = item.s; step.revealPr = null; step.revealSupport = true; }
-  if (kind === "reverse") { step.label = t("q_reverse"); step.prompt = { s: item.s, img: item.img, emoji: item.emoji }; step.options = opts.map(o => ({ t: o.t, pr: o.pr })); }
+  if (kind === "meaning") { step.label = t("q_meaning"); step.prompt = { t: item.t, pr: item.pr, a: item.a, autoplay: true }; step.options = opts.map(o => ({ s: askGloss(o) })); step.reveal = item.s; step.revealPr = null; step.revealSupport = true; }
+  if (kind === "reverse") { step.label = t("q_reverse"); step.prompt = { s: askGloss(item), img: item.img, emoji: item.emoji }; step.options = opts.map(o => ({ t: o.t, pr: o.pr })); }
   if (kind === "listen") { step.label = t("q_listen"); step.prompt = { a: item.a, autoplay: true, big: true }; step.options = opts.map(o => (pics ? picOpt(o) : { t: o.t })); step.pics = pics; }
   // hear a sentence in the target language and pick it among sentences in the same language (the translation is shown only afterwards)
   if (kind === "listenMeaning") { step.label = t("q_listenMeaning"); step.prompt = { a: item.a, autoplay: true, big: true }; step.options = opts.map(o => ({ t: o.t })); step.reveal = item.t; step.revealS = item.s; }
@@ -87,7 +108,7 @@ function typeForms(w) {
 function typeWordStep(w, srsId, pool = []) {
   // other words with exactly the same meaning are right too
   const answers = [w, ...pool.filter(x => x !== w && x.s === w.s)].flatMap(typeForms);
-  return { type: "type", label: t("q_type") + " · " + langName(currentTarget), prompt: { s: w.s, img: w.sym ? null : w.img, emoji: w.sym ? null : w.emoji, a: null }, answers, reveal: w.t, revealPr: w.pr, a: w.a, srs: srsId, canSkip: true };
+  return { type: "type", label: t("q_type") + " · " + langName(currentTarget), prompt: { s: askGloss(w), img: w.sym ? null : w.img, emoji: w.sym ? null : w.emoji, a: null }, answers, reveal: w.t, revealPr: w.pr, a: w.a, srs: srsId, canSkip: true };
 }
 function dictationStep(item) { return { type: "type", label: t("q_typeHeard"), prompt: { a: item.a, autoplay: true, big: true }, answers: [item.t], reveal: item.t, revealPr: item.pr, a: item.a, canSkip: true }; }
 // multiple-choice options are shown in random order (in the content the right answer is often listed first)
